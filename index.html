@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-Speak Example</title>
+    <!-- Assuming you would include your React build output here -->
+    <!-- <script src="path/to/your/react/build.js"></script> -->
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="module">
+        // This is a simplified representation. In a real React app,
+        // this would be part of your component structure and build process.
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+        import { SignProduction, SignRecognition, setKey } from '@sign-speak/react-sdk'; // Hypothetical SDK import
+
+        // Replace with your actual API key
+        setKey("YOUR_SIGN_SPEAK_API_KEY");
+
+        const App = () => {
+            const [recognizedText, setRecognizedText] = React.useState("Waiting for sign...");
+            const [textToSign, setTextToSign] = React.useState("Hello World");
+
+            const handleRecognitionResult = (result) => {
+                if (result && result.text) {
+                    setRecognizedText(result.text);
+                }
+            };
+
+            return (
+                <div>
+                    <h1>Sign Language Interaction</h1>
+
+                    <h2>Sign Recognition (ASL to Text)</h2>
+                    <p>Sign into your camera:</p>
+                    <SignRecognition
+                        videoClass="w-full h-64 border" // Example styling
+                        onResult={handleRecognitionResult}
+                    />
+                    <p>Recognized Text: <strong>{recognizedText}</strong></p>
+
+                    <h2>Sign Production (Text to ASL)</h2>
+                    <p>Enter text to see it signed:</p>
+                    <input
+                        type="text"
+                        value={textToSign}
+                        onChange={(e) => setTextToSign(e.target.value)}
+                        className="p-2 border" // Example styling
+                    />
+                    <SignProduction
+                        videoClass="w-full h-64 border mt-4" // Example styling
+                        text={textToSign}
+                    />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
